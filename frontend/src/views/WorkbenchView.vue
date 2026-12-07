@@ -6,6 +6,14 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink
+          v-if="meta.key === 'propagation'"
+          class="btn primary writeoff-entry"
+          data-testid="open-writeoff-view"
+          to="/transplant-writeoff"
+        >
+          分批移栽核销视图
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -192,3 +200,11 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.writeoff-entry {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+</style>
